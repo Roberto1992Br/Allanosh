@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Leia a história ilustrada de Allanosh, de O Sono Eterno a O Vale Encantado, página por página.">
+<title>Allanosh | A HQ</title>
+<style>
+:root{color-scheme:dark;--ink:#0d1010;--shelf:#151a19;--paper:#f2e9d8;--muted:#bcb8ad;--gold:#f1bd76;--line:#353631;--wide:74rem}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.55 system-ui,sans-serif}img{display:block;max-width:100%}a{color:inherit}button,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}a:focus-visible,button:focus-visible,select:focus-visible,[tabindex="-1"]:focus-visible{outline:2px solid var(--gold);outline-offset:4px}[hidden]{display:none!important}.wrap{width:min(100% - 2rem,var(--wide));margin-inline:auto}.skip{position:absolute;inset:.5rem auto auto .5rem;transform:translateY(-200%);z-index:5;background:var(--paper);color:var(--ink);padding:.55rem 1rem}.skip:focus{transform:none}.mast{border-bottom:1px solid var(--line);background:#111515}.mast .wrap{min-height:4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}.brand{font:600 clamp(1.15rem,3vw,1.55rem)/1 Georgia,serif;letter-spacing:.15em;text-decoration:none;text-transform:uppercase}.mast nav a{font-size:.95rem;text-decoration:none;color:var(--muted);padding:.55rem 0}.mast nav a:hover,.brand:hover{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;min-height:clamp(25rem,55vw,37rem);margin-top:1.6rem;overflow:hidden;border:1px solid var(--line);background:#181a16}.hero-copy{align-self:center;z-index:1;padding:clamp(1.5rem,5vw,4.5rem);position:relative}.hero-art{min-width:0;min-height:100%;position:relative;overflow:hidden;background:#24231e}.hero-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:64% top}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#181a1685,transparent 32%)}.eyebrow{margin:0 0 .6rem;color:var(--gold);font-size:.88rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase}.hero h1{font:600 clamp(3.25rem,7vw,7.2rem)/.91 Georgia,serif;letter-spacing:-.055em;margin:0 0 1.25rem}.hero p:not(.eyebrow){margin:0 0 1.6rem;max-width:27rem;color:#ded5c5;font-size:clamp(1rem,1.55vw,1.16rem)}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #666154;min-height:2.75rem;background:#1a201f;color:var(--paper);border-radius:.25rem;padding:.54rem .9rem;font-weight:650;text-decoration:none;line-height:1.2}.btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}.primary{background:var(--gold);border-color:var(--gold);color:#22180c}.primary:hover:not(:disabled){background:#ffd6a2;color:#22180c}.action-row{display:flex;flex-wrap:wrap;gap:.65rem}
+.shelf{padding:clamp(2.1rem,5vw,4.5rem) 0 3rem}.shelf h2{font:600 clamp(2rem,4.5vw,3.2rem)/1 Georgia,serif;margin:0 0 1.5rem}.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--shelf);text-decoration:none;transition:border-color .2s,background .2s;overflow:hidden}.card:hover{border-color:var(--gold);background:#1b2421}.card-art{display:block;aspect-ratio:1.62;background:#252923;overflow:hidden}.card-art img{width:100%;height:100%;object-fit:cover;object-position:center 55%;transition:transform .25s}.card:hover img{transform:scale(1.035)}.card-info{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}.card h3{font:600 1.6rem/1.12 Georgia,serif;margin:.15rem 0 .55rem}.card p:not(.eyebrow){margin:0 0 1rem;color:var(--muted)}.card-meta{display:flex;justify-content:space-between;gap:.5rem;margin-top:auto;color:var(--gold);font-weight:600;font-size:.9rem}
+.reader{width:min(100% - 2rem,74rem);margin:1.2rem auto 2.5rem}.reader-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}.reader h1{font:600 clamp(1.9rem,5vw,3rem)/1 Georgia,serif;margin:.15rem 0 .4rem}.reader-head p{margin:0}.chapter-select{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.chapter-select label,.jump label{color:var(--muted);font-size:.9rem}select{appearance:none;background:#19201e;color:var(--paper);border:1px solid #666154;border-radius:.25rem;padding:.5rem 2.05rem .5rem .65rem;min-height:2.75rem;background-image:linear-gradient(45deg,transparent 50%,#efc690 50%),linear-gradient(135deg,#efc690 50%,transparent 50%);background-position:calc(100% - 14px) 51%,calc(100% - 9px) 51%;background-size:5px 5px;background-repeat:no-repeat}.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;padding:.75rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.toolbar>div,.jump,.bottom{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}.toolbar .navset{flex-wrap:nowrap}.meter{min-width:4.3rem;text-align:center;font-variant-numeric:tabular-nums;color:var(--paper);font-weight:650}.reading-progress{width:100%;display:block;height:.21rem;appearance:none;border:none;margin:0;background:#353631;color:var(--gold)}.reading-progress::-webkit-progress-bar{background:#353631}.reading-progress::-webkit-progress-value{background:var(--gold)}.reading-progress::-moz-progress-bar{background:var(--gold)}
+.stage{margin:1rem auto;max-width:53rem}.stage[data-mode="fit"]{max-width:min(53rem,calc((100svh - 10rem) * .914))}.stage[data-mode="fit"] .page-art{max-height:calc(100svh - 10rem);object-fit:contain}.page-art{width:100%;height:auto;aspect-ratio:1199/1312;object-fit:contain;background:#171a18;box-shadow:0 14px 45px #0009}.stage a{text-decoration:none}.image-note{margin:.5rem auto 0;text-align:center;color:var(--muted);font-size:.88rem}.error{border:1px solid #865745;background:#291c17;padding:1rem;max-width:45rem;margin:1rem auto}.error p{margin:.3rem 0}.bottom{justify-content:center;border-top:1px solid var(--line);padding:1rem 0}.keyboard{margin:.4rem 0 0;text-align:center;color:var(--muted);font-size:.88rem}.foot{border-top:1px solid var(--line);color:var(--muted);padding:1.1rem 0}.foot .wrap{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.foot small{font-size:.85rem}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:48rem){.hero{grid-template-columns:1fr;min-height:auto}.hero-art{order:-1;min-height:0;aspect-ratio:1.55}.hero-art img{object-position:60% top}.hero-art:after{background:linear-gradient(0deg,#181a16a0,transparent 28%)}.hero-copy{padding:1.25rem 1.4rem 1.6rem}.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.stage[data-mode="fit"]{max-width:100%}.stage[data-mode="fit"] .page-art{max-height:none}.mode{display:none}.reader-head{align-items:flex-start}}@media(max-width:34rem){.chapters{grid-template-columns:1fr}.shelf{padding-top:2rem}.reader,.wrap{width:calc(100% - 1.25rem)}.toolbar .navset{justify-content:space-between;width:100%}.jump{justify-content:flex-end;width:100%}.navset .btn{padding-inline:.66rem}.reader-head{gap:.6rem}.keyboard{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Pular para o conteúdo</a>
+<header class="mast"><div class="wrap"><a href="#inicio" class="brand">Allanosh</a><nav aria-label="Navegação principal"><a href="#capitulos">Capítulos</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div id="home" class="wrap">
+<section class="hero" aria-labelledby="home-title">
+<div class="hero-copy"><p class="eyebrow">Uma história em quadrinhos</p><h1 id="home-title" tabindex="-1">Allanosh</h1><p>O filho de Allanosh caiu num sono que não termina. Para acordá-lo, ele parte em busca do sangue do Leão de Neméia.</p><div class="action-row"><a class="btn primary" href="#/sono-eterno/1">Começar a ler</a><a class="btn" id="resume" href="#/sono-eterno/1" hidden>Continuar leitura</a></div></div>
+<div class="hero-art"><img src="Allanosh_%20Guardi%C3%A3o%20do%20Amanhecer.png" alt="Allanosh na entrada da caverna ao amanhecer" width="1199" height="1312" fetchpriority="high"></div>
+</section>
+<section id="capitulos" class="shelf" aria-labelledby="shelf-title"><h2 id="shelf-title" tabindex="-1">Capítulos</h2><div id="chapter-cards" class="chapters"></div></section>
+<noscript><p>Ative o JavaScript para usar o leitor por página. As ilustrações continuam nas pastas da HQ.</p></noscript>
+</div>
+<section id="reader" class="reader" aria-labelledby="reader-title" hidden>
+<header class="reader-head"><div><p id="reader-eyebrow" class="eyebrow"></p><h1 id="reader-title" tabindex="-1"></h1></div><div class="chapter-select"><label for="chapter">História</label><select id="chapter"></select></div></header>
+<div class="toolbar" role="group" aria-label="Navegação da HQ"><div class="navset">
+<button type="button" class="btn" data-step="-1">Anterior</button><span class="meter" id="meter" aria-hidden="true"></span><button type="button" class="btn" data-step="1">Próxima</button>
+</div><div class="jump"><label for="page">Ir à página</label><select id="page"></select><button type="button" class="btn mode" id="mode" aria-pressed="false">Ajustar à tela</button></div></div>
+<progress id="progress" class="reading-progress" aria-label="Progresso no capítulo" max="1" value="0"></progress>
+<p id="announce" class="sr" role="status" aria-live="polite"></p>
+<div class="error" id="error" hidden><strong>Não encontrei esta ilustração.</strong><p>Mantenha o index.html na pasta Allanosh, junto das imagens e das pastas originais.</p></div>
+<figure class="stage" id="stage"><a id="full" target="_blank" rel="noopener" aria-label="Abrir esta página no tamanho original em outra aba"><img id="page-art" class="page-art" alt="" width="1199" height="1312"></a><figcaption class="image-note">Selecione a imagem para abri-la no tamanho original.</figcaption></figure>
+<div class="bottom"><button type="button" class="btn" data-step="-1">Anterior</button><a href="#capitulos" class="btn">Capítulos</a><button type="button" class="btn primary" data-step="1">Próxima</button></div>
+<p class="keyboard">Use as setas do teclado para virar a página.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><small>Allanosh · Edição digital</small><small>Leitura local, sem conexão à internet</small></div></footer>
+<script id="chapter-data" type="application/json">[{"id":"sono-eterno","eyebrow":"A origem","title":"O Sono Eterno","desc":"Um sono sem fim. Um sonho aponta o caminho para salvar o filho de Allanosh.","cover":"O Sono Eterno na Caverna.png","alt":"Allanosh vela pelo filho adormecido na caverna","files":["O Sono Eterno na Caverna.png","O Sonho do Sangue do Leão.png","Allanosh_ Guardião do Amanhecer.png","A Jornada Até a Fera.png"]},{"id":"vale-encantado","eyebrow":"Vale Encantado · Parte 1","title":"O Vale Encantado","desc":"No caminho ao covil do leão, a mata guarda perigos que Allanosh ainda não conhece.","cover":"Vale Encantado/03 - Vale Encantado.png","alt":"A floresta tropical banhada pelo sol","folder":"Vale Encantado","stem":"Vale Encantado","total":40},{"id":"vale-encantado-2","eyebrow":"Vale Encantado · Parte 2","title":"A travessia","desc":"Um rio coberto de névoa separa Allanosh da outra margem. Algo se move sob a água.","cover":"Vale Encantado PT 2/07 - Vale Encantado PT 2.png","alt":"Allanosh mergulha no rio sob a luz da lua","folder":"Vale Encantado PT 2","stem":"Vale Encantado PT 2","total":40}]</script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const ch = JSON.parse($('chapter-data').textContent);
+const pad = n => String(n).padStart(2,'0');
+const length = c => c.files ? c.files.length : c.total;
+const raw = (c,n) => c.files ? c.files[n-1] : c.folder + '/' + pad(n) + ' - ' + c.stem + '.png';
+const url = p => p.split('/').map(encodeURIComponent).join('/');
+const hash = (c,n) => '#/' + c.id + '/' + n;
+const key = 'allanosh-leitura-v1';
+const read = k => { try{return localStorage.getItem(k)}catch{return null} };
+const write = (k,v) => { try{localStorage.setItem(k,v)}catch{} };
+const resume = $('resume'), art = $('page-art'), stage = $('stage'), picker = $('page'), mode = $('mode');
+const nav = [...document.querySelectorAll('button[data-step]')];
+let state = null, preloaded = [], fit = read(key+'-fit') === '1';
+let firstRender = true;
+function fitMode(){
+ stage.dataset.mode = fit ? 'fit' : 'width';
+ mode.setAttribute('aria-pressed', String(fit));
+ mode.textContent = fit ? 'Largura total' : 'Ajustar à tela';
+}
+function node(tag,text,cls){const el=document.createElement(tag); if(text)el.textContent=text;if(cls)el.className=cls;return el}
+function card(c){
+ const a=node('a',null,'card');a.href=hash(c,1);
+ const wrap=node('span',null,'card-art'), im=node('img');im.src=url(c.cover);im.alt=c.alt;im.loading='lazy';im.decoding='async';im.width=1199;im.height=1312;wrap.append(im);
+ const info=node('div',null,'card-info');info.append(node('p',c.eyebrow,'eyebrow'),node('h3',c.title),node('p',c.desc));
+ const meta=node('span',null,'card-meta');meta.append(node('span',length(c)+' páginas'),node('span','Ler capítulo'));info.append(meta);a.append(wrap,info);return a;
+}
+for(const c of ch){
+ $('chapter-cards').append(card(c));
+ $('chapter').append(new Option(c.title,c.id));
+}
+function parse(s){
+ const m=/^#\/([a-z-]+(?:[0-9]+)?)\/(\d{1,3})$/.exec(s);
+ if(!m) return null;
+ const i=ch.findIndex(c=>c.id===m[1]);
+ if(i<0) return null;
+ return {i,n:Math.min(length(ch[i]),Math.max(1,Number(m[2])))};
+}
+function target(d){
+ if(!state)return null;
+ const {i,n}=state, c=ch[i];
+ if(n+d>=1&&n+d<=length(c)) return {i,n:n+d};
+ const next=ch[i+d];
+ return next ? {i:i+d,n:d>0?1:length(next)} : null;
+}
+function step(d){const t=target(d);if(t)location.hash=hash(ch[t.i],t.n);}
+function render(){
+ const at=location.hash, next=parse(at), old=state;
+ state=next;
+ $('home').hidden=!!next; $('reader').hidden=!next;
+ if(!next){
+  document.title='Allanosh | A HQ';
+  const saved=parse(read(key)||'');
+  resume.hidden=!saved;
+  if(saved){resume.href=hash(ch[saved.i],saved.n);resume.textContent='Continuar · p. '+pad(saved.n);resume.setAttribute('aria-label','Continuar '+ch[saved.i].title+', página '+saved.n)}
+  if(at==='#capitulos'){
+   requestAnimationFrame(()=>{$('shelf-title').focus({preventScroll:true});$('capitulos').scrollIntoView({behavior:'instant'})});
+  }else if(at!=='#main'){window.scrollTo({top:0,behavior:'instant'});if(old)$('home-title').focus({preventScroll:true})}
+  firstRender=false;return;
+ }
+ const {i,n}=next,c=ch[i],total=length(c);
+ document.title=c.title+' · '+pad(n)+' | Allanosh';
+ $('reader-title').textContent=c.title;$('reader-eyebrow').textContent=c.eyebrow;
+ $('chapter').value=c.id;
+ if(!old||old.i!==i){picker.replaceChildren();for(let p=1;p<=total;p++)picker.append(new Option(pad(p)+' / '+total,String(p)))}
+ picker.value=String(n);
+ $('meter').textContent=pad(n)+' / '+total;
+ $('progress').max=total;$('progress').value=n;
+ const alt=c.title+' — página '+n+' de '+total;
+ $('announce').textContent=alt;
+ $('error').hidden=true;
+ art.alt=alt;art.src=url(raw(c,n));$('full').href=art.src;
+ for(const button of nav){
+  const d=Number(button.dataset.step),t=target(d);
+  button.disabled=!t;
+  button.textContent=t&&t.i!==i?(d>0?'Próximo capítulo':'Capítulo anterior'):(d>0?'Próxima':'Anterior');
+ }
+ write(key,hash(c,n));
+ window.scrollTo({top:0,behavior:'instant'});
+ if(!old&&!firstRender)$('reader-title').focus({preventScroll:true});
+ preloaded=[];
+ for(const offset of [1,-1]){
+  const t=target(offset);if(t){const im=new Image();im.src=url(raw(ch[t.i],t.n));preloaded.push(im)}
+ }
+ firstRender=false;
+}
+art.addEventListener('error',()=>{if(state)$('error').hidden=false;});
+art.addEventListener('load',()=>{$('error').hidden=true;});
+for(const btn of nav)btn.addEventListener('click',()=>step(Number(btn.dataset.step)));
+$('chapter').addEventListener('change',e=>{const c=ch.find(x=>x.id===e.target.value);if(c)location.hash=hash(c,1)});
+picker.addEventListener('change',e=>{if(state)location.hash=hash(ch[state.i],Number(e.target.value))});
+mode.addEventListener('click',()=>{fit=!fit;fitMode();write(key+'-fit',fit?'1':'0')});
+document.addEventListener('keydown',e=>{
+ if(!state||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.target.closest('input, select, textarea,[contenteditable=true]'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+});
+$('skip').addEventListener('click',e=>{e.preventDefault();$('main').focus()});
+window.addEventListener('hashchange',render);fitMode();render();
+})();
+</script>
+</body>
+</html>
